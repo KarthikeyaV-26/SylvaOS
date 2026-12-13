@@ -10,7 +10,7 @@
 
 ## Overview
 
-**SylvaOS** (built by **[@mlaoruk](https://github.com/mlaoruk)**) is a zero-backend, browser-based plant irrigation dashboard and optical health monitor designed for indoor botanical hobbies—including terrariums, miniature bonsai, flowers grown for pressing, natural dye herbs, and everyday houseplants.
+**SylvaOS** is a zero-backend, browser-based plant irrigation dashboard and optical health monitor designed for indoor botanical hobbies—including terrariums, miniature bonsai, flowers grown for pressing, natural dye herbs, and everyday houseplants.
 
 Maintaining living botanical projects often requires consistent watering schedules and careful moisture bounds; forgetting a cycle or over-watering delicate roots can ruin months of growth. SylvaOS solves this by pairing an affordable **BBC micro:bit V2** hardware rig with a client-side Chrome web dashboard that handles bidirectional USB serial control, real-time 30 FPS pixel-level computer vision, fluid and LED visualization, CSV telemetry logging, and optional **Gemini 2.5 Flash** plant diagnosis—requiring no local backend server or cloud subscription.
 
