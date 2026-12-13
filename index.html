@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#dcebdc">
+  <meta name="description" content="SylvaOS automated plant care and vision monitor.">
+  <title>SylvaOS — Plant Systems Monitor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;650;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" aria-label="SylvaOS home">
+        <svg class="brand-mark" viewBox="0 0 48 54" role="img" aria-label="Leaf and water drop mark">
+          <path d="M24 3C18 13 6 25 6 35a18 18 0 0 0 36 0C42 25 30 13 24 3Z" fill="none" stroke="#1b7a9e" stroke-width="3.2" stroke-linejoin="round"/>
+          <path d="M14 35c1-9 9-15 21-16-1 12-8 19-19 19m-2 3c3-8 8-15 16-20" fill="none" stroke="#1e5631" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="24" cy="43" r="2.3" fill="#1b7a9e"/>
+        </svg>
+        <span class="brand-type"><span>Sylva</span><span class="brand-blue">OS</span></span>
+      </a>
+      <div class="brand-subtitle">BOTANICAL HOBBY STUDIO <span>/</span> AUTOMATED CARE MONITOR</div>
+      <div class="topbar-actions">
+        <span class="status-pill" id="hw-status-pill"><i></i> USB SERIAL: STANDBY</span>
+        <button class="button button-secondary" id="btn-start-cam" type="button">Start Camera</button>
+        <button class="button button-secondary" id="btn-sim-mode" type="button" aria-pressed="false">Simulate: OFF</button>
+        <button class="button button-secondary" id="btn-export-csv" type="button">Export CSV</button>
+        <button class="button button-primary" id="btn-connect-serial" type="button">Connect micro:bit</button>
+        <div class="theme-picker" id="theme-picker">
+          <button class="theme-trigger" id="btn-theme-picker" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Choose background theme" title="Background theme">
+            <span class="theme-dot" id="active-theme-dot"></span>
+          </button>
+          <div class="theme-menu" id="theme-menu" role="menu" aria-label="Background color presets" hidden>
+            <button class="theme-swatch" type="button" role="menuitemradio" data-theme="sage" aria-checked="true" aria-label="Light Green" title="Light Green"></button>
+            <button class="theme-swatch" type="button" role="menuitemradio" data-theme="mint" aria-checked="false" aria-label="Lighter Green" title="Lighter Green"></button>
+            <button class="theme-swatch" type="button" role="menuitemradio" data-theme="sky" aria-checked="false" aria-label="Light Blue" title="Light Blue"></button>
+            <button class="theme-swatch" type="button" role="menuitemradio" data-theme="stone" aria-checked="false" aria-label="Warm Stone" title="Warm Stone"></button>
+            <button class="theme-swatch" type="button" role="menuitemradio" data-theme="lavender" aria-checked="false" aria-label="Soft Lavender" title="Soft Lavender"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="app-shell">
+
+    <main id="top">
+      <section class="page-heading" aria-label="Dashboard title">
+        <div class="page-heading-copy">
+          <h1>Plant systems monitor</h1>
+          <p class="page-intro">Love plants, hate remembering to water everything on time? SylvaOS watches your soil moisture and leaf health around the clock, automatically watering anything from everyday houseplants to bonsai and terrariums before you forget.</p>
+        </div>
+        <div class="hobby-presets" id="hobby-profile-bar" role="group" aria-label="Botanical hobby presets">
+          <button class="preset-pill" type="button" data-profile="terrarium" aria-pressed="true">Terrarium</button>
+          <button class="preset-pill" type="button" data-profile="bonsai" aria-pressed="false">Bonsai</button>
+          <button class="preset-pill" type="button" data-profile="flowers" aria-pressed="false">Pressed Flowers</button>
+          <button class="preset-pill" type="button" data-profile="dye_herbs" aria-pressed="false">Natural Dye Herbs</button>
+          <button class="preset-pill" type="button" data-profile="other" aria-pressed="false">Other</button>
+        </div>
+      </section>
+      <div class="profile-note-bar" id="profile-note-bar">
+        <span class="profile-tag" id="profile-tag">TERRARIUM CARE NOTE</span>
+        <span class="profile-note-text" id="profile-care-note">Closed glass moss &amp; foliage art: keep substrate steadily damp (target 440 ADC) with soft indirect light (150–200 lx) to prevent mold or dry edges.</span>
+        <span class="profile-target mono" id="profile-target">TARGET · 440 ADC</span>
+      </div>
+
+      <div class="dashboard-grid">
+        <section class="column column-left" aria-label="Vision and sensor history">
+          <article class="card optical-card">
+            <div class="card-heading"><h2>Camera &amp; Leaf Vision</h2><button class="button button-secondary snapshot-button" id="btn-save-snapshot" type="button">Save Snapshot</button></div>
+            <div class="optical-stage" id="optical-stage">
+              <div class="viewport" id="slot-live-cam">
+                <video id="webcam-video" autoplay playsinline muted class="hidden"></video>
+                <div class="cam-badge is-hidden" id="cam-badge"><i></i><span>LIVE · USB CAM</span></div>
+                <div class="cam-clock is-hidden" id="cam-clock">00:00:00 · 30 FPS</div>
+                <div class="viewport-overlay" id="live-cam-placeholder"><span class="placeholder-main">LIVE CAMERA FEED</span><span class="placeholder-sub">CLICK START CAMERA</span></div>
+              </div>
+              <div class="viewport" id="slot-cv-overlay">
+                <canvas id="cv-canvas" width="320" height="180" aria-label="Plant vision analysis canvas"></canvas>
+                <div class="viewport-overlay" id="cv-placeholder"><span class="placeholder-main">LEAF VISION</span><span class="placeholder-sub">AWAITING CAMERA FEED</span></div>
+              </div>
+            </div>
+            <div class="stat-bar">
+              <div class="stat-cell"><span class="micro-label">LEAF HEALTH</span><strong class="mono" id="stat-vitality">--<small>%</small></strong></div>
+              <div class="stat-cell"><span class="micro-label">LEAF COVERAGE</span><strong class="mono" id="stat-canopy">--<small>%</small></strong></div>
+              <div class="stat-cell"><span class="micro-label">TOPSOIL WETNESS</span><strong class="mono" id="stat-soil-cv">--<small>%</small></strong></div>
+            </div>
+            <div class="growth-journal" id="growth-journal">
+              <div class="journal-header">
+                <span class="micro-label">GROWTH JOURNAL · HOBBY LOG</span>
+                <span class="journal-count mono" id="journal-count">0 entries</span>
+              </div>
+              <div class="journal-grid" id="journal-grid"></div>
+            </div>
+          </article>
+
+          <article class="card chart-card">
+            <div class="card-heading"><div><h2>Moisture &amp; Health History</h2></div><span class="chart-legend"><i class="legend-moisture"></i> SOIL MOISTURE <i class="legend-health"></i> PLANT HEALTH</span></div>
+            <div class="chart-wrap" id="slot-chart"><canvas id="telemetry-chart" aria-label="Soil moisture and plant health history"></canvas><span class="chart-empty-note">AWAITING SENSOR TELEMETRY</span></div>
+            <div class="chart-foot"><span>SOIL SIGNAL <b>0—1023</b></span><span>PLANT HEALTH <b>0—100%</b></span><span class="chart-status"><i></i> STANDBY</span></div>
+          </article>
+          <article class="card ai-card" id="slot-ai-panel">
+            <div class="card-heading"><div><h2>AI Plant Diagnosis</h2></div></div>
+            <p class="ai-intro">Analyze the live overhead camera feed and sensor readings for plant health and automated threshold tuning.</p>
+            <div class="ai-controls"><label class="key-field"><span class="micro-label">GEMINI API KEY <em>OPTIONAL</em></span><input id="input-gemini-key" type="password" placeholder="Gemini API Key (AQ... or AIza...)" autocomplete="off"></label><button class="button button-dark" id="btn-analyze-ai" type="button">Analyze Plant with AI <span>↗</span></button></div>
+            <div class="ai-output" id="ai-output" role="status"><span class="output-mark">i</span><span>Connect a camera or micro:bit and click Analyze Plant with AI for a botanical checkup and threshold calibration.</span></div>
+          </article>
+        </section>
+
+        <section class="column column-right" aria-label="Watering and system controls">
+          <article class="card tank-card">
+            <div class="card-heading"><div><h2>Water Reserve &amp; LED Ring</h2></div></div>
+            <div class="tank-layout">
+              <div class="tank-side">
+                <div class="tank-caption"><span class="micro-label">SOIL MOISTURE</span><span class="mono tank-reading"><b id="tank-moisture">--</b><small> / 1023</small></span></div>
+                <div class="tank-widget" id="water-tank-widget" aria-label="Animated moisture vessel">
+                  <canvas id="water-canvas" width="220" height="280" aria-label="Animated water reserve"></canvas>
+                </div>
+                <div class="tank-volume"><span class="micro-label">RESERVOIR VOLUME</span><span class="mono"><b id="tank-reservoir">680</b> mL</span></div>
+              </div>
+              <div class="ring-side">
+                <div class="ring-heading"><span class="micro-label">ZIP HALO HD</span><span class="ring-count mono">60 <small>LED</small></span></div>
+                <div class="ring-wrap" id="led-ring-widget"><svg id="led-ring-svg" viewBox="0 0 220 220" role="img" aria-label="60 LED ring visualizer"></svg><div class="ring-center"><span class="ring-center-label">MOISTURE</span><strong class="mono" id="ring-moisture">--<small>%</small></strong></div></div>
+                <div class="ring-stats"><div><span class="micro-label">NEXT WATERING EST.</span><b id="stat-countdown" class="mono">--</b></div><div><span class="micro-label">TOTAL DISPENSED</span><b id="stat-volume" class="mono">0 <small>mL</small></b></div></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card controls-card">
+            <div class="card-heading controls-heading"><div><h2>Irrigation Controls</h2></div></div>
+            <button class="water-button" id="btn-water-plant" type="button"><span class="water-button-symbol">↓</span><span>Water plant</span><span class="water-button-meta">PUMP / MANUAL</span></button>
+            <div class="toggle-row"><button class="toggle-button" id="btn-toggle-mode" type="button" aria-pressed="false"><span class="toggle-label">OPERATING MODE</span><strong>MODE: <b id="mode-label">MANUAL</b></strong><span class="toggle-indicator"><i></i></span></button><button class="toggle-button" id="btn-toggle-grow" type="button" aria-pressed="false"><span class="toggle-label">ZIP HALO OUTPUT</span><strong>GROW LIGHT: <b id="grow-label">OFF</b></strong><span class="toggle-indicator"><i></i></span></button></div>
+            <div class="threshold-row"><label for="slider-threshold"><span class="micro-label">DRYNESS TRIGGER THRESHOLD</span><span id="label-threshold" class="mono threshold-value">420</span></label><input id="slider-threshold" type="range" min="150" max="850" value="420"><div class="range-caps"><span>DRY / 150</span><span>MOIST / 850</span></div></div>
+            <div class="log-heading"><span class="micro-label">SYSTEM &amp; SERIAL LOG</span><span class="log-live"><i></i> LOCAL</span></div><div id="serial-log" role="log" aria-live="polite"><div class="log-entry"><time>SYS</time><span>[SYS] Telemetry bus initialized at 115200 baud. Ready for micro:bit link.</span></div></div>
+          </article>
+
+          <section class="environment-strip" aria-label="Environment and safety status">
+            <div class="environment-card"><span class="micro-label">TEMPERATURE</span><b id="stat-temp" class="mono">-- <small>°C</small></b></div>
+            <div class="environment-card"><span class="micro-label">AMBIENT LIGHT</span><b id="stat-light" class="mono">-- <small>lx</small></b></div>
+            <div class="environment-card interlock-card"><span class="micro-label">OVER-WATERING PROTECTION</span><b id="stat-interlock" class="mono">STANDBY</b><span class="interlock-dot"></span></div>
+          </section>
+
+        </section>
+      </div>
+    </main>
+<footer><span>© 2026 SylvaOS · Built by <strong>@mlaoruk</strong> · Automated Plant Care &amp; Vision Monitor</span></footer>
+  </div>
+</body>
+</html>
