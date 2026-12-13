@@ -16,6 +16,15 @@ Maintaining living botanical projects often requires consistent watering schedul
 
 ---
 
+## Showcase
+
+| Live Dashboard, Leaf Vision & Water Reserve | Telemetry History, Controls & AI Diagnosis |
+| :---: | :---: |
+| ![SylvaOS Dashboard Overview](assets/website1.png) | ![SylvaOS Telemetry, Controls and AI Diagnosis](assets/website2.png) |
+| *Sticky header with theme picker, botanical hobby presets, 30 FPS Leaf Vision & Growth Journal, animated water reserve, and 60-LED ring visualizer.* | *Dual-axis Chart.js moisture & health history, irrigation controls, Web Serial console, environmental sensors, over-watering protection, and Gemini AI diagnosis.* |
+
+---
+
 ## Key Features
 
 ### Bidirectional Chrome Web Serial (`115200` Baud)
