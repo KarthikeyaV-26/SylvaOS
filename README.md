@@ -6,8 +6,6 @@
 ![Status: Archived](https://img.shields.io/badge/Status-Archived-6C757D?style=flat-square)
 ![License: MIT](https://img.shields.io/badge/License-MIT-1E5631?style=flat-square)
 
-> **Archived Project:** This repository is an archived build originally developed and migrated from Replit. It is preserved as a complete, self-contained reference implementation.
-
 ---
 
 ## Overview
