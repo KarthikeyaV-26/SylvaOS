@@ -160,6 +160,14 @@ Open **[http://localhost:8000](http://localhost:8000)** in **Google Chrome** or 
 2. Paste the key into the **Gemini API Key** password input inside the **AI Plant Diagnosis** card (never commit API keys to source control).
 3. Click **Analyze Plant with AI** to run multimodal diagnosis and auto-calibrate your dryness threshold—or leave the field blank to use the built-in local heuristic.
 
+## Testing ##
+<img width="97" height="102" alt="Screenshot 2026-12-12 204521" src="https://github.com/user-attachments/assets/0552e459-aa8d-4b25-8bb3-901ab6fe77d5" />
+Testing it with cups instead of real plants!
+
+## Final Product **
+<img width="2698" height="1504" alt="plants (2)" src="https://github.com/user-attachments/assets/bc911cc4-0391-45f1-9d70-4626285505ab" />
+Final product with a real plant, and everything included in it!
+
 ---
 
 ## License
